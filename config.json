@@ -1,0 +1,18 @@
+{
+  "period_id": 1576,
+  "intervalo_min": 10,
+  "materias": [
+    {
+      "cod": "ADM106",
+      "nombre": "FUNDAMENTOS DE ADMINISTRACION"
+    },
+    {
+      "cod": "ADM244",
+      "nombre": "ETICA Y EMPRENDIMIENTO/ETICA Y RESPONSABILIDAD SOCIAL EMPRESARIAL / ÉTICA / ÉTICA Y RESPONSABILIDAD SOCIAL"
+    },
+    {
+      "cod": "ADM251",
+      "nombre": "BUSINESS PROCESS MANAGEMENT"
+    }
+  ]
+}
