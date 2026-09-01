@@ -50,7 +50,7 @@ python -m pip install -r requirements.txt
 Edita el archivo `.env` y completa los datos de Gmail:
 
 ```ini
-NBS_USER=0932178742
+NBS_USER=cedula_identidad
 NBS_PASS=tu_clave_nbs
 EMAIL_ORIGEN=tu_correo@gmail.com
 GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
@@ -59,17 +59,9 @@ EMAIL_DESTINO=destino1@correo.com,destino2@correo.com
 
 - `NBS_USER` / `NBS_PASS`: tus credenciales de NBS.
 - `EMAIL_ORIGEN`: el Gmail que ENVÍA los avisos.
-- `GMAIL_APP_PASSWORD`: **NO escribas tu contraseña normal de Gmail aquí.** Google
-  bloquea el inicio de sesión SMTP con la clave común, y además sería un riesgo de
-  seguridad. Debes crear una *contraseña de aplicación* (16 caracteres) en
-  https://myaccount.google.com/apppasswords. Requiere tener activada la verificación
-  en 2 pasos en la cuenta Google.
-
-> ⚠️ **Importante:** `GMAIL_APP_PASSWORD` es un código distinto a tu clave personal de
-> Google. Nunca pongas tu contraseña de Gmail en este archivo ni en ningún script:
-> exponerla compromete tu cuenta. La contraseña de aplicación solo la usa este programa
-> y la puedes revocar cuando quieras desde la misma página de Google.
-
+- `GMAIL_APP_PASSWORD`: **no es tu clave de Gmail**, es una contraseña de aplicación.
+  Para generarla: activa la verificación en 2 pasos en tu cuenta Google y créala en
+  https://myaccount.google.com/apppasswords
 - `EMAIL_DESTINO`: correo(s) que reciben el aviso (varios separados por coma).
 
 ## Uso
