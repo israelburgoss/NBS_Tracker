@@ -3,9 +3,11 @@ import json
 import time
 from dotenv import load_dotenv
 from session import NBSSession
-from api import get_courses
+from api import get_enrollable_subjects
 from state import load_state, save_state
 from notify import send_email
+
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")
 
@@ -35,22 +37,28 @@ def format_body(nuevos, liberados):
 def main():
     cfg = load_config()
     session = NBSSession()
-    period_id = cfg.get("period_id") or session.get_period_id()
+    period_id = cfg.get("period_id")
     tracked = {m["cod"]: m for m in cfg.get("materias", [])}
     interval = int(cfg.get("intervalo_min", 10)) * 60
 
-    print(f"Tracker iniciado | Período {period_id} | Materias rastreadas: {len(tracked)} | Cada {interval // 60} min")
-    print("Ctrl+C para detener.")
+    print(
+        f"Tracker iniciado | Período {period_id} | Materias rastreadas: {len(tracked)} | Cada {interval // 60} min",
+        flush=True,
+    )
+    print("Ctrl+C para detener.", flush=True)
 
     while True:
         try:
-            courses = get_courses(session, period_id)
+            courses = get_enrollable_subjects(session, period_id)
             filtered = [c for c in courses if c["cod"] in tracked]
             prev = load_state()
 
             if not prev:
                 save_state(courses)
-                print(f"[{time.strftime('%H:%M:%S')}] Baseline establecido ({len(courses)} cursos). Sin alertas en este primer registro.", flush=True)
+                print(
+                    f"[{time.strftime('%H:%M:%S')}] Baseline establecido ({len(courses)} cursos). Sin alertas en este primer registro.",
+                    flush=True,
+                )
                 time.sleep(interval)
                 continue
 
@@ -71,7 +79,10 @@ def main():
                 body = format_body(nuevos, liberados)
                 ok = send_email("🔔 NBS Tracker: Cambios en cupos/horarios", body)
                 if ok:
-                    print(f"[{time.strftime('%H:%M:%S')}] Aviso por correo enviado ({len(nuevos)} nuevos, {len(liberados)} liberados)", flush=True)
+                    print(
+                        f"[{time.strftime('%H:%M:%S')}] Aviso por correo enviado ({len(nuevos)} nuevos, {len(liberados)} liberados)",
+                        flush=True,
+                    )
                 else:
                     print(body, flush=True)
             else:

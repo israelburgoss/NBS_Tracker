@@ -3,16 +3,16 @@
   "intervalo_min": 10,
   "materias": [
     {
-      "cod": "ADM106",
-      "nombre": "FUNDAMENTOS DE ADMINISTRACION"
+      "cod": "COM345",
+      "nombre": "DISEÑO DE SISTEMAS / INGENIERÍA DE SOFTWARE II"
     },
     {
-      "cod": "ADM244",
-      "nombre": "ETICA Y EMPRENDIMIENTO/ETICA Y RESPONSABILIDAD SOCIAL EMPRESARIAL / ÉTICA / ÉTICA Y RESPONSABILIDAD SOCIAL"
+      "cod": "ECO321",
+      "nombre": "REALIDAD NACIONAL Y POLITICA EN EL MUNDO ACTUAL"
     },
     {
-      "cod": "ADM251",
-      "nombre": "BUSINESS PROCESS MANAGEMENT"
+      "cod": "COM460",
+      "nombre": "ADMINISTRACION DE BASE DE DATOS"
     }
   ]
 }

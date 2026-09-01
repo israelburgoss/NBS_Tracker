@@ -14,25 +14,33 @@ def main():
     session.login()
 
     periods = list_periods(session)
-    print("\nPeríodos disponibles:")
-    for i, p in enumerate(periods, 1):
+    semestre_periods = [
+        p for p in periods
+        if (p.get("type_period") or {}).get("tp_name", "").strip().lower() == "semestre"
+    ]
+    if not semestre_periods:
+        print("No se encontraron periodos de tipo Semestre.")
+        return
+
+    print("\nPeríodos disponibles (Semestre):")
+    for i, p in enumerate(semestre_periods, 1):
         print(f"{i:3}. {p.get('id')} - {p.get('per_name')}")
 
     sel = input("\nElige el período a rastrear (número): ").strip()
     idx = int(sel) - 1
-    if not (0 <= idx < len(periods)):
+    if not (0 <= idx < len(semestre_periods)):
         print("Selección inválida.")
         return
-    period_id = periods[idx]["id"]
-    print(f"Período seleccionado: {period_id} - {periods[idx].get('per_name')}")
+    period_id = semestre_periods[idx]["id"]
+    print(f"Período seleccionado: {period_id} - {semestre_periods[idx].get('per_name')}")
 
     subs = list_subjects(session, period_id)
     items = sorted(subs.items())
     if not items:
-        print("No se encontraron materias en ese período.")
+        print("No se encontraron materias habilitadas en ese período.")
         return
 
-    print("\nMaterias disponibles:")
+    print("\nMaterias habilitadas (tu carrera):")
     for i, (cod, nombre) in enumerate(items, 1):
         print(f"{i:3}. {cod} - {nombre}")
 
